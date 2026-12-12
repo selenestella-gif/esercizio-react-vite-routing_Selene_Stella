@@ -15,8 +15,17 @@ body {
 
 /* NAVBAR */
 #custom_navbar {
+    padding: 18px;
+}
+.light_navbar {
     background-color: #dedede;
     padding: 18px;
+}
+
+.dark_navbar {
+    height: 100px;
+    background-color: #454545;
+    border-bottom: 1px solid black;
 }
 
 #nav_list {
