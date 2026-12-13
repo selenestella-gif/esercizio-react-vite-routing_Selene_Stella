@@ -11,7 +11,9 @@ export default function useFetch(url, ...dependencies) {
 
   useEffect(
     () => {
-      getData();
+      if (url) {
+        getData();
+      }
     }, dependencies
   );
 

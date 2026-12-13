@@ -8,28 +8,31 @@ export default function Navbar() {
     const [scrolled, scrollY] = useScroll();
 
     return (
-        <nav
-    id="custom_navbar"
-    ref={scrolled}
-    className={scrollY > 0 ? 'dark_navbar' : 'light_navbar'}>
-            <ul id="nav_list">
-                <li className="nav_item">
-                    <Link className="nav_link" to={'/'}>Home</Link>
+        <div
+            ref={scrolled}
+            className={`navbar shadow-sm ${scrollY > 0 ? "bg-sky-200" : "bg-sky-100"}`}
+        >
+            <ul className="menu menu-horizontal text-blue-900 font-bold">
+                <li>
+                    <Link className="hover:text-blue-500" to="/">Home</Link>
                 </li>
 
                 {user && (
-                    <li className="nav_item">
-                        <Link className="nav_link" to={'/posts'}>Posts</Link>
+                    <li>
+                        <Link className="hover:text-blue-500" to="/posts">Posts</Link>
                     </li>
                 )}
+            </ul>
 
-                <li className="nav_item">
-                    <Link className="nav_link" to={'/login'}>Login</Link>
+            <ul className="menu menu-horizontal ml-auto text-blue-900 font-bold">
+                <li>
+                    <Link className="hover:text-blue-500" to="/login">Login</Link>
                 </li>
-                <li className="nav_item">
-                    <Link className="nav_link" to={'/register'}>Register</Link>
+                <li>
+                    <Link className="hover:text-blue-500" to="/register">Register</Link>
                 </li>
             </ul>
-        </nav>
-    )
+        </div>
+    );
 }
+
